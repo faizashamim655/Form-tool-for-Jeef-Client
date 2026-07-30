@@ -1,0 +1,299 @@
+/*
+ * Premium Multi-step Accident Intake Form Styles
+ * Buckhead Law Firm
+ */
+
+.bhg-intake-wrapper {
+    max-width: 600px;
+    margin: 2rem auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.bhg-intake-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Progress Bar */
+.bhg-progress-wrapper {
+    margin-bottom: 2rem;
+}
+
+.bhg-progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bhg-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #2563eb;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.bhg-step-counter {
+    text-align: right;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* Steps */
+.bhg-step {
+    display: none;
+    animation: slideInRight 0.4s ease-out forwards;
+}
+
+.bhg-step.active {
+    display: block;
+}
+
+.bhg-step.slide-out-left {
+    display: block;
+    animation: slideOutLeft 0.4s ease-in forwards;
+    position: absolute;
+    width: calc(100% - 5rem);
+}
+
+.bhg-step.slide-in-left {
+    display: block;
+    animation: slideInLeft 0.4s ease-out forwards;
+}
+
+.bhg-step.slide-out-right {
+    display: block;
+    animation: slideOutRight 0.4s ease-in forwards;
+    position: absolute;
+    width: calc(100% - 5rem);
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-30px); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(30px); }
+}
+
+/* Typography */
+.bhg-step h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+/* Form Elements */
+.bhg-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.bhg-radio-group label {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.bhg-radio-group label:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.bhg-radio-group input[type="radio"] {
+    margin: 0 1rem 0 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: #2563eb;
+}
+
+.bhg-radio-group input[type="radio"]:checked + span {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.bhg-radio-group input[type="radio"]:checked {
+    /* To handle wrapper selection state via JS if needed, but CSS is enough for basics */
+}
+
+/* Selected State managed by JS */
+.bhg-radio-group label.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.bhg-form-group {
+    margin-bottom: 1.25rem;
+}
+
+.bhg-form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.bhg-form-row .bhg-form-group {
+    flex: 1;
+}
+
+.bhg-step label:not(.bhg-radio-group label):not(.bhg-consent label) {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #475569;
+}
+
+.bhg-step input[type="text"],
+.bhg-step input[type="tel"],
+.bhg-step input[type="email"],
+.bhg-step textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.bhg-step input:focus,
+.bhg-step textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.bhg-consent {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.bhg-consent label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.bhg-consent input[type="checkbox"] {
+    margin-right: 0.75rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: #2563eb;
+}
+
+/* Navigation Buttons */
+.bhg-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.bhg-btn {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.bhg-btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+    margin-left: auto;
+}
+
+.bhg-btn-primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.bhg-btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.bhg-btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.bhg-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+/* Utilities */
+.bhg-hidden {
+    display: none !important;
+}
+
+.bhg-error {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: #fef2f2;
+    border-radius: 6px;
+    border: 1px solid #fecaca;
+}
+
+#bhg-success-message {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+#bhg-success-message h2 {
+    color: #10b981;
+    margin-bottom: 1rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+    .bhg-intake-card {
+        padding: 1.5rem;
+    }
+
+    .bhg-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .bhg-btn {
+        padding: 0.75rem 1.5rem;
+    }
+}
