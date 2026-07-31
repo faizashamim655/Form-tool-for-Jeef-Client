@@ -1,0 +1,130 @@
+/**
+ * Special Offer Form Styles
+ *
+ * Premium law firm style card UI
+ */
+
+.bhg-so-lead-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.bhg-so-lead-form-container * {
+    box-sizing: border-box;
+}
+
+.bhg-so-lead-form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.bhg-so-lead-form-group {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.bhg-so-lead-form-row .bhg-so-lead-form-group {
+    margin-bottom: 0;
+}
+
+.bhg-so-lead-form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.bhg-so-lead-form-group input[type="text"],
+.bhg-so-lead-form-group input[type="email"],
+.bhg-so-lead-form-group input[type="tel"],
+.bhg-so-lead-form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #333333;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.bhg-so-lead-form-group input:focus,
+.bhg-so-lead-form-group textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+}
+
+.bhg-so-lead-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.bhg-so-lead-hidden {
+    display: none !important;
+}
+
+.bhg-so-lead-form-submit {
+    margin-top: 30px;
+}
+
+.bhg-so-lead-form-submit button {
+    width: 100%;
+    background-color: #0056b3;
+    color: #ffffff;
+    border: none;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.bhg-so-lead-form-submit button:hover {
+    background-color: #004494;
+}
+
+.bhg-so-lead-form-submit button:disabled {
+    background-color: #a0c4e8;
+    cursor: not-allowed;
+}
+
+#bhg-so-lead-form-messages {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 6px;
+    display: none;
+}
+
+#bhg-so-lead-form-messages.error {
+    display: block;
+    background-color: #fce4e4;
+    color: #cc0000;
+    border: 1px solid #fcc2c2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .bhg-so-lead-form-container {
+        padding: 25px;
+    }
+
+    .bhg-so-lead-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .bhg-so-lead-form-row .bhg-so-lead-form-group {
+        margin-bottom: 20px;
+    }
+}
