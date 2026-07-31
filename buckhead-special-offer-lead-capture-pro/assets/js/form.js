@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('bhg-so-lead-landing-url').value = window.location.href;
     document.getElementById('bhg-so-lead-current-url').value = window.location.href;
     document.getElementById('bhg-so-lead-referrer').value = document.referrer;
+    document.getElementById('bhg-so-lead-page-title').value = document.title;
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();

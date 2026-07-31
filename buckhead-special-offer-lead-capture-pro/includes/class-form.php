@@ -82,6 +82,7 @@ class BHG_SO_Form {
 				<input type="hidden" name="landing_url" id="bhg-so-lead-landing-url" value="">
 				<input type="hidden" name="current_url" id="bhg-so-lead-current-url" value="">
 				<input type="hidden" name="referrer" id="bhg-so-lead-referrer" value="">
+				<input type="hidden" name="page_title" id="bhg-so-lead-page-title" value="">
 
 				<div class="bhg-so-lead-form-submit">
 					<button type="submit" id="bhg-so-lead-submit-btn">Get Started</button>
@@ -117,6 +118,7 @@ class BHG_SO_Form {
 		$landing_url = esc_url_raw( wp_unslash( $_POST['landing_url'] ?? '' ) );
 		$current_url = esc_url_raw( wp_unslash( $_POST['current_url'] ?? '' ) );
 		$referrer    = esc_url_raw( wp_unslash( $_POST['referrer'] ?? '' ) );
+		$page_title  = sanitize_text_field( wp_unslash( $_POST['page_title'] ?? '' ) );
 
 		// Validate required fields.
 		if ( empty( $first_name ) || empty( $last_name ) || empty( $email ) || empty( $phone ) ) {
@@ -127,12 +129,13 @@ class BHG_SO_Form {
 			wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ) );
 		}
 
-		// Determine Source based on current URL.
+		// Determine Source based on page title.
 		$source = 'Special Offer Landing Page';
-		if ( strpos( $current_url, '/so1/' ) !== false ) {
-			$source = 'Special Offer for Health First Chiropractic Center';
-		} elseif ( strpos( $current_url, '/so2/' ) !== false ) {
-			$source = 'Special Offer for Patients of Cobb Pain and Rehab';
+		if ( ! empty( $page_title ) ) {
+			// Clean up site title if it's appended (e.g. "Page Title - Site Name")
+			$clean_title = explode( ' - ', $page_title );
+			$clean_title = explode( ' | ', $clean_title[0] );
+			$source = 'Special Offer for ' . trim( $clean_title[0] );
 		}
 
 		$ip_address = $this->get_client_ip();
